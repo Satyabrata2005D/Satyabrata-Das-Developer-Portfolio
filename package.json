@@ -22,7 +22,7 @@
     "react-router-dom": "^6.28.1"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.1.0",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^18.3.12",
