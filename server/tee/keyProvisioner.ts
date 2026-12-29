@@ -1,5 +1,5 @@
-import { verifyAttestationReport } from './attestationPolicy';
-import type { AttestationPolicy, AttestationReport } from './types';
+import { verifyAttestationReport } from './attestationPolicy.js';
+import type { AttestationPolicy, AttestationReport } from './types.js';
 
 export interface ProvisionedSecretBundle {
   host: string;

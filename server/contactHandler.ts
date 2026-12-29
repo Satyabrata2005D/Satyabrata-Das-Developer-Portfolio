@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
-import { parseEnvSmtpBundle } from './tee/keyProvisioner';
+import { parseEnvSmtpBundle } from './tee/keyProvisioner.js';
 
 export interface ContactAttachmentInput {
   filename: string;

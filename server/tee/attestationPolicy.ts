@@ -6,7 +6,7 @@ import type {
   AttestationReport,
   AttestationVerificationResult,
   TeeRuntimeStatus,
-} from './types';
+} from './types.js';
 
 const HEX_PATTERN = /^[0-9a-f]+$/i;
 
