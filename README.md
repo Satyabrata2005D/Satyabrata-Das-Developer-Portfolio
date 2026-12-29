@@ -1,3 +1,13 @@
+## Live Portfolio Deployment
+
+Explore the live deployed portfolio website — including the 3D orbital tech radar, flagship project case studies, interactive academic records, certificates, resume vault, and working contact form:
+
+**Live Deployment Link:** [https://satyabrata-das-developer-portfolio.vercel.app/](https://satyabrata-das-developer-portfolio.vercel.app/)
+
+[![Visit Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-F45126?style=for-the-badge&logo=vercel&logoColor=white)](https://satyabrata-das-developer-portfolio.vercel.app/)
+
+---
+
 # SATYABRATA. — Developer Portfolio
 
 Production React, TypeScript, Vite, and Tailwind CSS implementation of Satyabrata Das's Google Stitch AI portfolio design, stored inside `Satyabrata Das Developer Portfolio`.
@@ -65,13 +75,3 @@ Copy `.env.example` to `.env`:
 ## Deployment
 
 Build produces static assets in `dist/` with client-side routing (`/` plus `/projects/svasthnexis`, `/projects/sure-savings`, `/projects/orbinetra`, and `/experiments`). Configure your host (Vercel, Netlify, Cloudflare Pages) with an SPA fallback rewrite to `index.html`.
-
----
-
-## Live Portfolio Deployment
-
-Explore the live deployed portfolio website — including the 3D orbital tech radar, flagship project case studies, interactive academic records, certificates, resume vault, and working contact form:
-
-**Live Deployment Link:** [https://satyabrata-das-developer-portfolio.vercel.app/](https://satyabrata-das-developer-portfolio.vercel.app/)
-
-[![Visit Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-F45126?style=for-the-badge&logo=vercel&logoColor=white)](https://satyabrata-das-developer-portfolio.vercel.app/)
