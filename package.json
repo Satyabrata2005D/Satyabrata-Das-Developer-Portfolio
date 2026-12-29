@@ -15,7 +15,7 @@
   "dependencies": {
     "@fontsource/bebas-neue": "^5.1.1",
     "@fontsource/manrope": "^5.1.1",
-    "lucide-react": "^0.468.0",
+    "lucide-react": "^1.96.0",
     "nodemailer": "^11.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
