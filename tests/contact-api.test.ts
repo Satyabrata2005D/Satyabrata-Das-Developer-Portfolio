@@ -323,6 +323,45 @@ describe('Contact API & SMTP Handler', () => {
       }).valid
     ).toBe(false);
 
+    // Up to 5 valid attachments accepted; 6 rejected
+    const fiveValid = Array.from({ length: 5 }, (_, idx) => ({
+      filename: `doc-${idx + 1}.pdf`,
+      contentType: 'application/pdf',
+      contentBase64: samplePdfBase64,
+    }));
+    expect(validateContactPayload({ ...VALID_PAYLOAD, attachments: fiveValid }).valid).toBe(true);
+    expect(
+      validateContactPayload({
+        ...VALID_PAYLOAD,
+        attachments: [
+          ...fiveValid,
+          { filename: 'doc-6.pdf', contentType: 'application/pdf', contentBase64: samplePdfBase64 },
+        ],
+      }).valid
+    ).toBe(false);
+
+    // Optional cloud share link validation & inclusion
+    const withLink = validateContactPayload({
+      ...VALID_PAYLOAD,
+      fileLink: 'https://drive.google.com/file/d/example123/view',
+    });
+    expect(withLink.valid).toBe(true);
+    if (withLink.data) {
+      const linkMail = buildContactEmail(withLink.data, {
+        user: 'satyabrataprojectsworkspaces@gmail.com',
+        receiver: 'satyabrataprojectsworkspaces@gmail.com',
+      });
+      expect(linkMail.text).toContain('LARGE FILE CLOUD LINK');
+      expect(linkMail.text).toContain('https://drive.google.com/file/d/example123/view');
+      expect(linkMail.html).toContain('https://drive.google.com/file/d/example123/view');
+    }
+    expect(
+      validateContactPayload({ ...VALID_PAYLOAD, fileLink: 'javascript:alert(1)' }).valid
+    ).toBe(false);
+    expect(
+      validateContactPayload({ ...VALID_PAYLOAD, fileLink: 'not-a-valid-url' }).valid
+    ).toBe(false);
+
     // Combined > 3 MB rejected
     const bigBase64 = Buffer.alloc(FIELD_LIMITS.maxAttachmentBytes + 1024, 1).toString('base64');
     expect(

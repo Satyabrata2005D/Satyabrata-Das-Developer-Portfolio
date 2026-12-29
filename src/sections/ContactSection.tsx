@@ -6,6 +6,7 @@ import {
   Copy,
   FileText,
   Image as ImageIcon,
+  Link2,
   Loader2,
   Mail,
   MapPin,
@@ -45,6 +46,7 @@ const INITIAL_VALUES: ContactFormValues = {
   email: '',
   subject: '',
   message: '',
+  fileLink: '',
   website: '',
 };
 
@@ -717,6 +719,32 @@ export function ContactSection() {
                     </ul>
                   )}
                 </div>
+
+                {/* Optional Cloud Share Link for Large Files (> 3 MB, up to 100 MB+) */}
+                <label className="flex flex-col gap-gutter-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-body text-label-sm uppercase text-dark-on-surface-variant inline-flex items-center gap-1.5">
+                      <Link2 className="w-3.5 h-3.5 text-burnt-orange" aria-hidden="true" />
+                      <span>Large File Link (Optional)</span>
+                    </span>
+                    <span className="font-mono text-[10px] text-muted-grey">
+                      For files &gt; 3 MB (up to 100 MB+) via Drive / Dropbox / OneDrive
+                    </span>
+                  </div>
+                  <input
+                    id="c-file-link"
+                    name="fileLink"
+                    type="url"
+                    maxLength={CONTACT_LIMITS.fileLinkMax}
+                    disabled={submitting}
+                    value={values.fileLink ?? ''}
+                    onChange={(e) =>
+                      setValues((prev) => ({ ...prev, fileLink: e.target.value }))
+                    }
+                    placeholder="https://drive.google.com/file/d/..."
+                    className="rounded-md bg-deep-black/75 border border-dark-border px-gutter-md py-gutter-sm text-body-md text-dark-on-surface placeholder:text-muted-grey/60 focus:border-burnt-orange focus:ring-1 focus:ring-burnt-orange focus:outline-none transition-colors disabled:opacity-60"
+                  />
+                </label>
 
                 {feedback && (
                   <div

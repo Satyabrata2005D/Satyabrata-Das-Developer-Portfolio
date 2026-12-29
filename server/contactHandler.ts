@@ -21,6 +21,8 @@ export interface ContactPayload {
   email: string;
   subject: string;
   message: string;
+  /** Optional cloud share URL (Google Drive / Dropbox / OneDrive) for large files > 3 MB */
+  fileLink?: string;
   /** Optional hidden honeypot field to catch automated spam bots */
   website?: string;
   /** Optional base64-encoded document or photo attachments */
@@ -32,6 +34,7 @@ export interface ValidatedContactData {
   email: string;
   subject: string;
   message: string;
+  fileLink?: string;
   attachments: ValidatedAttachment[];
 }
 
@@ -63,7 +66,8 @@ export const FIELD_LIMITS = {
   subjectMax: 150,
   messageMin: 10,
   messageMax: 5000,
-  maxAttachments: 3,
+  fileLinkMax: 500,
+  maxAttachments: 5,
   maxAttachmentBytes: 3 * 1024 * 1024, // 3 MB combined decoded bytes (fits under Vercel 4.5 MB limit as base64)
   maxFilenameLength: 120,
   maxBodyBytes: Math.round(4.4 * 1024 * 1024),
@@ -359,6 +363,40 @@ export function validateContactPayload(input: unknown): {
     };
   }
 
+  let fileLink: string | undefined;
+  if (raw.fileLink !== undefined) {
+    if (typeof raw.fileLink !== 'string') {
+      return { valid: false, error: 'Invalid cloud file link format.' };
+    }
+    if (/[\r\n]/.test(raw.fileLink)) {
+      return { valid: false, error: 'Invalid characters detected in cloud file link.' };
+    }
+    const trimmedLink = sanitizeHeaderValue(raw.fileLink);
+    if (trimmedLink.length > 0) {
+      if (trimmedLink.length > FIELD_LIMITS.fileLinkMax) {
+        return {
+          valid: false,
+          error: `Cloud file link must not exceed ${FIELD_LIMITS.fileLinkMax} characters.`,
+        };
+      }
+      try {
+        const parsed = new URL(trimmedLink);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+          return {
+            valid: false,
+            error: 'Cloud file link must start with https:// or http://.',
+          };
+        }
+        fileLink = parsed.href;
+      } catch {
+        return {
+          valid: false,
+          error: 'Please enter a valid cloud share link (https://...).',
+        };
+      }
+    }
+  }
+
   const attachments: ValidatedAttachment[] = [];
   if (raw.attachments !== undefined) {
     if (!Array.isArray(raw.attachments)) {
@@ -454,7 +492,7 @@ export function validateContactPayload(input: unknown): {
 
   return {
     valid: true,
-    data: { name, email, subject, message, attachments },
+    data: { name, email, subject, message, ...(fileLink ? { fileLink } : {}), attachments },
   };
 }
 
@@ -513,6 +551,22 @@ export function buildContactEmail(
           </tr>`
       : '';
 
+  const fileLinkHtmlSection = data.fileLink
+    ? `
+          <tr>
+            <td style="padding:12px 32px 12px 32px;">
+              <p style="margin:0 0 10px 0;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#F45126;">
+                Large File Cloud Link
+              </p>
+              <div style="background-color:#1A0D08;border:1px solid #302823;border-radius:10px;padding:12px 16px;font-size:13px;word-break:break-all;">
+                <a href="${escapeHtml(data.fileLink)}" target="_blank" rel="noopener noreferrer" style="color:#FF9B72;text-decoration:underline;">
+                  ${escapeHtml(data.fileLink)}
+                </a>
+              </div>
+            </td>
+          </tr>`
+    : '';
+
   const text = [
     'NEW PORTFOLIO CONTACT INQUIRY',
     '========================================',
@@ -527,6 +581,7 @@ export function buildContactEmail(
     '',
     'ATTACHMENTS',
     ...attachmentLines,
+    ...(data.fileLink ? ['', 'LARGE FILE CLOUD LINK', data.fileLink] : []),
     '',
     'SOURCE',
     'Personal Portfolio Website',
@@ -594,6 +649,7 @@ export function buildContactEmail(
             </td>
           </tr>
           ${attachmentsHtmlSection}
+          ${fileLinkHtmlSection}
           <tr>
             <td style="padding:16px 32px 28px 32px;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
@@ -775,7 +831,7 @@ export function createContactGuard() {
         .join(',');
       const fp = crypto
         .createHash('sha256')
-        .update(`${ip}|${data.email}|${data.subject}|${data.message}|${attachmentSig}`)
+        .update(`${ip}|${data.email}|${data.subject}|${data.message}|${data.fileLink ?? ''}|${attachmentSig}`)
         .digest('hex');
       const prev = recentFingerprints.get(fp);
       if (prev && now - prev < DUPLICATE_WINDOW_MS) {

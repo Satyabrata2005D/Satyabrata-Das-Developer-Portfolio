@@ -12,6 +12,8 @@ export interface ContactFormValues {
   email: string;
   subject: string;
   message: string;
+  /** Optional cloud share link (Google Drive / Dropbox / OneDrive) for files > 3 MB */
+  fileLink?: string;
   /** Hidden honeypot anti-spam field — leave empty for human submissions */
   website?: string;
 }
@@ -36,7 +38,8 @@ export const CONTACT_LIMITS = {
   subjectMax: 150,
   messageMin: 10,
   messageMax: 5000,
-  maxAttachments: 3,
+  fileLinkMax: 500,
+  maxAttachments: 5,
   maxAttachmentBytes: 3 * 1024 * 1024, // 3 MB combined (safe under Vercel 4.5 MB body cap)
 } as const;
 
@@ -137,6 +140,30 @@ export function validateContactForm(
     };
   }
 
+  const fileLink = (values.fileLink ?? '').trim();
+  if (fileLink) {
+    if (fileLink.length > CONTACT_LIMITS.fileLinkMax) {
+      return {
+        valid: false,
+        error: `Cloud file link must not exceed ${CONTACT_LIMITS.fileLinkMax} characters.`,
+      };
+    }
+    try {
+      const parsed = new URL(fileLink);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return {
+          valid: false,
+          error: 'Cloud file link must start with https:// or http://.',
+        };
+      }
+    } catch {
+      return {
+        valid: false,
+        error: 'Please enter a valid cloud share link (https://...).',
+      };
+    }
+  }
+
   return { valid: true };
 }
 
@@ -177,6 +204,7 @@ export async function submitContactMessage(
         email: values.email.trim(),
         subject: values.subject.trim(),
         message: values.message.trim(),
+        fileLink: (values.fileLink ?? '').trim(),
         website: values.website ?? '',
         attachments: attachments.map(({ filename, contentType, contentBase64 }) => ({
           filename,
