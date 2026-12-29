@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — Orbinetra | SATYABRATA.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'burnt-orange': '#F45126',
+        'on-burnt-orange': '#080808',
+        'bright-orange': '#FF713B',
+        'on-bright-orange': '#080808',
+        'deep-black': '#080808',
+        'charcoal-surface': '#111111',
+        'dark-espresso': '#1A0D08',
+        'warm-ivory': '#F4F0E8',
+        'soft-white': '#FBFAF8',
+        'muted-grey': '#A7A09B',
+        'orange-glow': '#FF9B72',
+        'dark-border': '#302823',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B25E09',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#B32A00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFDBD2',
+        'light-on-primary-container': '#3C0800',
+        'light-surface': '#F4F0E8',
+        'light-on-surface': '#080808',
+        'light-surface-container': '#FBFAF8',
+        'light-surface-container-low': '#F4F0E8',
+        'light-surface-container-high': '#EAE3D7',
+        'light-on-surface-variant': '#56423D',
+        'light-outline': '#8F7068',
+        'light-outline-variant': '#D8CFC2',
+        'dark-primary': '#F45126',
+        'dark-on-primary': '#080808',
+        'dark-primary-container': '#3C0800',
+        'dark-on-primary-container': '#FFDBD2',
+        'dark-surface': '#080808',
+        'dark-on-surface': '#FBFAF8',
+        'dark-surface-container': '#111111',
+        'dark-surface-container-low': '#1A0D08',
+        'dark-surface-container-high': '#1E1714',
+        'dark-on-surface-variant': '#A7A09B',
+        'dark-outline': '#302823',
+        'dark-outline-variant': '#302823',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '22px',
+        'xl': '28px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '60px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '62px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '0.6px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '46px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '34px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-deep-black text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="fixed top-6 left-0 right-0 z-50 px-page-margin-desktop pointer-events-none">
+      <div class="max-w-7xl mx-auto pointer-events-auto rounded-full bg-dark-surface/90 backdrop-blur-md border border-dark-border px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md shadow-2xl">
+        <a href="../portfolio-home/PortfolioHome.html" class="flex items-center gap-gutter-sm text-dark-on-surface">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#F45126"></rect>
+            <path d="M21 10.5C21 9.11929 19.8807 8 18.5 8H12.5C10.567 8 9 9.567 9 11.5C9 13.433 10.567 15 12.5 15H19.5C21.433 15 23 16.567 23 18.5C23 20.433 21.433 22 19.5 22H11" stroke="#080808" stroke-width="2.6" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wider">SATYABRATA.</span>
+        </a>
+        <nav aria-label="Case Study Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../portfolio-home/PortfolioHome.html#home" class="font-body text-label-sm uppercase hover:text-burnt-orange">Home</a>
+          <a href="../portfolio-home/PortfolioHome.html#projects" class="font-body text-label-sm uppercase text-burnt-orange border-b-2 border-burnt-orange pb-0.5">Projects</a>
+          <a href="../portfolio-home/PortfolioHome.html#education" class="font-body text-label-sm uppercase hover:text-burnt-orange">Education</a>
+          <a href="../portfolio-home/PortfolioHome.html#contact" class="font-body text-label-sm uppercase hover:text-burnt-orange">Contact</a>
+        </nav>
+        <a href="https://github.com/Satyabrata2005D/ORBINETRA-THE-WORLD.-UNFILTERED" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-burnt-orange text-on-burnt-orange font-body text-label-sm uppercase">
+          <span>View GitHub</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="pt-32 pb-section-lg px-page-margin-mobile lg:px-page-margin-desktop max-w-7xl mx-auto w-full flex flex-col gap-gutter-xl">
+      <a href="../portfolio-home/PortfolioHome.html#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-sm uppercase text-burnt-orange w-fit">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">west</span>
+        <span>Back to Selected Work</span>
+      </a>
+
+      <!-- DRAMATIC GLOBE HERO -->
+      <section class="rounded-2xl bg-dark-espresso border border-dark-border p-gutter-md lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center">
+        <div class="lg:col-span-5 min-w-0 flex flex-col gap-gutter-md">
+          <span class="font-body text-label-sm uppercase text-burnt-orange">Project 03 • Global News Intelligence | 3D Web | MERN Stack</span>
+          <h1 class="font-headline text-display-xl-mobile lg:text-display-xl uppercase text-dark-on-surface">ORBINETRA.</h1>
+          <p class="font-body text-title-lg text-burnt-orange uppercase">The World. Unfiltered.</p>
+          <p class="font-body text-body-lg text-dark-on-surface font-semibold">
+            &#34;Explore the World Through Live News and Global Intelligence.&#34;
+          </p>
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            A global live-news and historical-events discovery platform built around an interactive 3D Earth and country-based information exploration.
+          </p>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+          <div class="rounded-xl overflow-hidden border border-dark-border bg-deep-black">
+            <img src="images/image_1.png" alt="Orbinetra 3D glowing Earth conceptual visualization" class="w-full h-96 object-cover">
+          </div>
+          <span class="font-body text-label-sm text-dark-on-surface-variant">Conceptual 3D Globe Interface Visualization — Three.js spatial discovery.</span>
+        </div>
+      </section>
+
+      <!-- CORE MODULES -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <article class="rounded-lg bg-dark-surface-container border border-dark-border p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-burnt-orange">3D GLOBE INTERFACE</span>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Interactive Three.js Earth enabling spatial navigation, country exploration, and filtering.</p>
+        </article>
+        <article class="rounded-lg bg-dark-surface-container border border-dark-border p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-burnt-orange">NEWS INGESTION</span>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Real-time update mechanisms, publisher attribution, keyword search, and country-filtered live feeds.</p>
+        </article>
+        <article class="rounded-lg bg-dark-surface-container border border-dark-border p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-burnt-orange">HISTORICAL ARCHIVES</span>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Event-date exploration linking present headlines with historical context.</p>
+        </article>
+      </section>
+
+      <section class="rounded-lg bg-dark-surface-container border border-dark-border p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-dark-on-surface">Technology Stack</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface border border-dark-border font-body text-label-sm">React</span>
+          <span class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface border border-dark-border font-body text-label-sm">Three.js</span>
+          <span class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface border border-dark-border font-body text-label-sm">Node.js</span>
+          <span class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface border border-dark-border font-body text-label-sm">Express</span>
+          <span class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface border border-dark-border font-body text-label-sm">MongoDB</span>
+        </div>
+      </section>
+
+      <!-- CASE STUDY SEQUENCE NAVIGATION -->
+      <nav aria-label="Project Sequence" class="border-t border-dark-border pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../case-study-sure-savings/SureSavingsCaseStudy.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-dark-border text-dark-on-surface font-body text-label-sm uppercase hover:border-burnt-orange">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">west</span>
+          <span>Prev: Project 02 — Sure Savings</span>
+        </a>
+        <a href="../portfolio-home/PortfolioHome.html#projects" class="font-body text-label-sm uppercase text-burnt-orange hover:text-bright-orange">Back to All Projects</a>
+      </nav>
+    </main>
+
+    <footer class="bg-deep-black border-t border-burnt-orange/40 py-gutter-xl px-page-margin-desktop text-center">
+      <p class="font-body text-label-sm uppercase text-dark-on-surface-variant">© 2026 SATYABRATA DAS • ORBINETRA CASE STUDY</p>
+    </footer>
+  </div>
+
+
+
+</body></html>
